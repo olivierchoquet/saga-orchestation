@@ -43,9 +43,7 @@ public class SagaOrchestratorService {
             case "Stock_Update_Failed":
                 // Un échec est survenu, démarrons la compensation
                 System.err.println("Échec du Saga pour l'ordre " + response.getOrderId() + ". Démarrage de la compensation.");
-                // si on laisse le code ci-dessous comme il n'y a pas de gestion des objets CompensationRequest cela va boucler !
-                //CompensationRequest compensationRequest = new CompensationRequest(response.getOrderId(), response.getMessage());
-                //rabbitTemplate.convertAndSend("q.order.request", compensationRequest);
+
                 break;
             default:
                 System.err.println("Réponse inconnue reçue.");
