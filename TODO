@@ -1,0 +1,4 @@
+# A AMELIORER 
+ - Eliminer redondance config RabbitMQ
+ - Avoir une API Gateway
+ - Mettre le /api/orders dans le micor-service order et pas saga-orchestrator 
