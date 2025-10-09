@@ -18,11 +18,11 @@ un module en plus pour les DTO partagés : common-dtos
     - interface: http://localhost:15672 (guest/guest)
 
 # Tester
-    - lancer tous les services
-    - se connecter à H2 du service orders et vérifier que l'on a bien 3 PRODUCT_A en stock
+    - Lancer tous les micro-services
+    - Se connecter à la base de données H2 du service orders et vérifier que l'on a bien 3 PRODUCT_A en stock
         - http://localhost:8083/h2-console (sa /pas de mdp)
         - cliquer sur STOCK ( SELECT * FROM STOCK)
-    - lancer une requête POST pour commander 
+    - Lancer une requête POST pour commander 
         - http://localhost:8080/api/orders
         - POST
         - JSON 
@@ -31,10 +31,10 @@ un module en plus pour les DTO partagés : common-dtos
                 "productId": "PRODUCT_A",
                 "amount": 100.0
             }
-    - regarder les logs des services (en particulier le saga-orchestrator-service)
-    - relancer plusieurs fois la requête
-        - quand le stock est épuisé, on devrait le message "Démarrage d'une compensation" dans le saga-orchestrator-service.
-    - on peut vérifier dans les DB des différents services ce qui a été persisté
+    - Regarder les logs des services (en particulier le saga-orchestrator-service)
+    - Relancer plusieurs fois la requête
+        - quand le stock est épuisé (>3), on devrait le message "Démarrage d'une compensation" dans le saga-orchestrator-service.
+    - On peut vérifier dans les DB des différents services ce qui a été persisté
     
 
 
