@@ -15,7 +15,7 @@ un module en plus pour les DTO partagés : common-dtos
 
 # Lancement RAbbitMQ
     - docker run -d --hostname my-rabbit --name my-rabbit -p 5672:5672 -p 15672:15672 rabbitmq:3-management
-    - interface: http://localhost:15676 (guest/guest)
+    - interface: http://localhost:15672 (guest/guest)
 
 # Tester
     - lancer tous les services
