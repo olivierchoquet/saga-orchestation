@@ -20,7 +20,9 @@ un module en plus pour les DTO partagés : common-dtos
 # Tester
     - Lancer tous les micro-services
     - Se connecter à la base de données H2 du service orders et vérifier que l'on a bien 3 PRODUCT_A en stock
-        - http://localhost:8083/h2-console (sa /pas de mdp)
+        - http://localhost:8083/h2-console
+            - Remplacer JDBC URL par l'URL de la DB présent dans le répertoire ressources (application.properties). Ex (pour stockservice): jdbc:h2:mem:mydatabase;DB_CLOSE_DELAY=-1
+            - sa / pas de mdp 
         - cliquer sur STOCK ( SELECT * FROM STOCK)
     - Lancer une requête POST pour commander 
         - http://localhost:8080/api/orders
